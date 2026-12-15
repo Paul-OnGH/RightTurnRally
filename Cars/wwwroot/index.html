@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Right Turn Rally</title>
+    <link rel="stylesheet" href="/race.css">
+    <script type="module" src="/race.js"></script>
+</head>
+<body>
+    <main>
+        <header class="intro">
+            <p class="eyebrow">THE COORDINATE COURSE</p>
+            <h1>Right Turn Rally</h1>
+            <p>Two cars leave (0, 0) in opposite directions. Plan their routes, then race to see how far apart they finish.</p>
+        </header>
+
+        <div class="layout">
+            <form id="race-form" aria-label="Race setup">
+                <fieldset id="route-controls">
+                    <legend>Plan the routes</legend>
+                    <p class="hint">Each turn is 90&deg; to the car&rsquo;s right. Enter distances in the same units for both cars.</p>
+                    <section class="route" data-car="alpha" aria-labelledby="alpha-title">
+                        <h2 id="alpha-title">Carson Hocevar <small>Starts east &rarr;</small></h2>
+                        <ol class="legs"></ol>
+                        <button class="add-turn" type="button" aria-label="Add right turn for Carson Hocevar"><span aria-hidden="true">&#x21B1;</span> Add right turn</button>
+                    </section>
+                    <section class="route" data-car="bravo" aria-labelledby="bravo-title">
+                        <h2 id="bravo-title">Corey Heim <small>Starts west &larr;</small></h2>
+                        <ol class="legs"></ol>
+                        <button class="add-turn" type="button" aria-label="Add right turn for Corey Heim"><span aria-hidden="true">&#x21B1;</span> Add right turn</button>
+                    </section>
+                </fieldset>
+                <button id="race-button" class="flag" type="submit" disabled>
+                    <span id="flag-icon" aria-hidden="true">&#x2691;</span>
+                    <span id="flag-label">Start race</span>
+                </button>
+                <noscript><p>Enable JavaScript to plan routes and animate the race.</p></noscript>
+            </form>
+
+            <section class="track" aria-labelledby="track-title">
+                <header class="track-head">
+                    <h2 id="track-title">Race map</h2>
+                    <div class="key">
+                        <span data-car="alpha">No. 77 Carson Hocevar</span>
+                        <span data-car="bravo">No. 67 Corey Heim</span>
+                    </div>
+                </header>
+                <canvas id="race-map" role="img" aria-label="Race map showing both cars starting at the origin.">
+                    The race map requires a browser that supports HTML canvas.
+                </canvas>
+                <div class="result" role="status" aria-atomic="true">
+                    <p id="race-status">Ready at the starting line.</p>
+                    <p id="race-endpoints" hidden></p>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
